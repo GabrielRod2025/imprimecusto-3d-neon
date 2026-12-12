@@ -1,0 +1,8 @@
+{
+  "name": "ImprimeCusto 3D Neon",
+  "description": "Plataforma para cálculo preciso de custos de impressão 3D, precificação estratégica e análise comparativa de concorrência em marketplaces.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

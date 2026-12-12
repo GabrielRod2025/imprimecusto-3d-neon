@@ -1,0 +1,100 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isValidId(id) {
+      return id is string && id.size() > 0 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isAuthenticated() {
+      return request.auth != null && request.auth.uid is string;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function isVerifiedMasterAdmin() {
+      return isAuthenticated()
+        && request.auth.token.email_verified == true
+        && request.auth.token.email == 'ADMIN_EMAIL_A_CONFIGURAR';
+    }
+
+    function hasPersistedAdminRole() {
+      return isAuthenticated()
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('role', 'user') == 'admin';
+    }
+
+    function isAdmin() {
+      return isVerifiedMasterAdmin() || hasPersistedAdminRole();
+    }
+
+    // Impede autopromoção (role = 'admin') e manipulação de assinatura via perfil do usuário
+    function isSafeProfileCreate() {
+      return (!('role' in request.resource.data) || request.resource.data.role == 'user')
+        && (!('subscriptionStatus' in request.resource.data) || request.resource.data.subscriptionStatus == 'trial')
+        && !('subscriptionPlan' in request.resource.data)
+        && !('subscriptionEndsAt' in request.resource.data)
+        && !('trialEndsAt' in request.resource.data)
+        && !('password' in request.resource.data);
+    }
+
+    function doesNotModifyProtectedProfileFields() {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny([
+        'role',
+        'subscriptionStatus',
+        'subscriptionPlan',
+        'subscriptionEndsAt',
+        'trialEndsAt', 'password'
+      ]);
+    }
+
+    // Perfil do usuário e subcoleções autenticadas por proprietário ou administrador validado
+    match /users/{userId} {
+      allow read: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow create: if isValidId(userId) && (isAdmin() || (isOwner(userId) && isSafeProfileCreate()));
+      allow update: if isValidId(userId) && (isAdmin() || (isOwner(userId) && doesNotModifyProtectedProfileFields()));
+      allow delete: if isValidId(userId) && isAdmin();
+
+      // Transações de pagamento: leitura pelo proprietário ou admin; escrita apenas por admin validado
+      match /transactions/{txId} {
+        allow read: if isValidId(userId) && (isOwner(userId) || isAdmin());
+        allow write: if isValidId(userId) && isAdmin();
+      }
+
+      // Dados operacionais do usuário (projeto, impressoras, filamentos, concorrentes, orçamentos, estoque)
+      match /data/{docId} {
+        allow read, write: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      }
+      match /printers/{docId} {
+        allow read, write: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      }
+      match /filaments/{docId} {
+        allow read, write: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      }
+      match /competitors/{docId} {
+        allow read, write: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      }
+      match /quotes/{docId} {
+        allow read, write: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      }
+      match /inventory_products/{docId} {
+        allow read, write: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      }
+      match /stock_movements/{docId} {
+        allow read, write: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      }
+    }
+
+    // Configurações sensíveis do sistema (ex: Mercado Pago): restritas exclusivamente a administradores validados
+    match /system/{document=**} {
+      allow read, write: if isAdmin();
+    }
+
+    // Negação padrão para qualquer outro caminho (incluindo antigos caminhos /test)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

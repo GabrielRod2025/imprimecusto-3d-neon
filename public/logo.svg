@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <!-- Exact site brand gradient from-indigo-500 via-indigo-600 to-purple-500 -->
+    <linearGradient id="siteBrandGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#6366f1" />
+      <stop offset="50%" stop-color="#4f46e5" />
+      <stop offset="100%" stop-color="#a855f7" />
+    </linearGradient>
+  </defs>
+
+  <!-- Background rounded squircle matching site badge -->
+  <rect width="512" height="512" rx="112" fill="url(#siteBrandGrad)" />
+  
+  <!-- Subtle glass highlight border matching site's border-white/20 -->
+  <rect x="8" y="8" width="496" height="496" rx="104" fill="none" stroke="#ffffff" stroke-width="12" stroke-opacity="0.25" />
+
+  <!-- The exact 3D layers icon from the site's header and login screen -->
+  <g transform="translate(100, 100) scale(13)" stroke="#ffffff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 2L2 7l10 5 10-5-10-5z" />
+    <path d="M2 17l10 5 10-5" />
+    <path d="M2 12l10 5 10-5" />
+  </g>
+</svg>

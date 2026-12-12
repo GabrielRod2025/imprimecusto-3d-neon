@@ -1,0 +1,153 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   EXCLUSIVE TRUE BLACK THEME PALETTE
+   Ultra-deep obsidian black (#000000) design system with crisp high-contrast accents
+   ========================================================================== */
+
+:root {
+  color-scheme: dark;
+}
+
+html, body {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+  color-scheme: dark;
+  margin: 0;
+  padding: 0;
+}
+
+/* Custom Sleek Scrollbars in Pure Black */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #000000;
+}
+::-webkit-scrollbar-thumb {
+  background: #242424;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #383838;
+}
+
+/* Map All Base Dark Backgrounds to Pure Black & Obsidian Tones */
+.bg-slate-950,
+.bg-slate-950\/95,
+.bg-slate-950\/90,
+.bg-slate-950\/85,
+.bg-slate-950\/80,
+.bg-slate-950\/70 {
+  background-color: #000000 !important;
+}
+
+.bg-slate-900,
+.bg-slate-900\/95,
+.bg-slate-900\/90,
+.bg-slate-900\/80,
+.bg-slate-900\/70,
+.bg-slate-900\/60,
+.bg-slate-900\/50,
+.bg-slate-900\/40 {
+  background-color: #080808 !important;
+}
+
+.bg-slate-800,
+.bg-slate-800\/90,
+.bg-slate-800\/80,
+.bg-slate-800\/60,
+.bg-slate-800\/50,
+.bg-slate-800\/40,
+.bg-slate-800\/30,
+.bg-slate-800\/20 {
+  background-color: #121212 !important;
+}
+
+.bg-slate-950\/40,
+.bg-slate-950\/50,
+.bg-slate-950\/60,
+.bg-slate-900\/30,
+.bg-slate-900\/20 {
+  background-color: #0c0c0c !important;
+}
+
+/* Gradients Overrides - Pure Black into Deep Obsidian */
+[class*="from-slate-900"],
+[class*="from-slate-950"] {
+  --tw-gradient-from: #000000 var(--tw-gradient-from-position) !important;
+  --tw-gradient-to: #0d0d0d var(--tw-gradient-to-position) !important;
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to) !important;
+}
+
+/* Borders & Dividers in Crisp Dark Charcoal */
+.border-slate-800,
+.border-slate-800\/60,
+.border-slate-800\/80,
+.border-slate-700,
+.border-slate-700\/60 {
+  border-color: #1f1f1f !important;
+}
+
+.border-white\/5 {
+  border-color: rgba(255, 255, 255, 0.06) !important;
+}
+.border-white\/10 {
+  border-color: rgba(255, 255, 255, 0.12) !important;
+}
+.border-white\/15 {
+  border-color: rgba(255, 255, 255, 0.18) !important;
+}
+
+.divide-slate-800 > :not([hidden]) ~ :not([hidden]),
+.divide-slate-700 > :not([hidden]) ~ :not([hidden]) {
+  border-color: #1f1f1f !important;
+}
+
+/* Modals & Backdrop Blur */
+.fixed.inset-0.bg-black\/80,
+.fixed.inset-0.bg-black\/70,
+.fixed.inset-0.bg-black\/60,
+.fixed.inset-0.bg-slate-950\/80 {
+  background-color: rgba(0, 0, 0, 0.88) !important;
+  backdrop-filter: blur(8px) !important;
+}
+
+/* Forms, Inputs, Textareas, Selects */
+input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="color"]):not([type="range"]),
+select,
+textarea {
+  background-color: #080808 !important;
+  color: #ffffff !important;
+  border-color: #262626 !important;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: #6366f1 !important;
+  box-shadow: 0 0 0 1px #6366f1 !important;
+}
+
+select option,
+select optgroup {
+  background-color: #080808 !important;
+  color: #ffffff !important;
+}
+
+/* Tables in Pure Black */
+table th {
+  background-color: #0c0c0c !important;
+  color: #d4d4d8 !important;
+  border-color: #1f1f1f !important;
+}
+
+table td {
+  border-color: #171717 !important;
+}
+
+/* High-Contrast Card Highlights */
+.shadow-2xl {
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.95) !important;
+}
